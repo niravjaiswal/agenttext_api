@@ -28,6 +28,7 @@ Built for developers who want to integrate messaging into their **AI agents, aut
 - **Send Messages** - Send text, images, and files (PDF, CSV, VCF, etc.)
 - **Fluent API** - Elegant message chain processing
 - **Real-time Watching** - Monitor new messages with webhook support (works even in Do Not Disturb mode)
+- **REST API** - Complete Express server wrapper for calling methods from external scripts
 - **Plugin System** - Extensible architecture for custom behaviors
 - **Performance** - Concurrent message sending with semaphore control
 - **Error Handling** - Comprehensive error types and type guards
@@ -103,6 +104,70 @@ await sdk.send('+1234567890', { text: 'Check this out', images: ['photo.jpg'], f
 // Always close when done
 await sdk.close()
 ```
+
+## REST API
+
+Want to call iMessage methods from Python, cURL, or any external script? Use the built-in REST API server:
+
+```bash
+# Start the API server
+npm run api
+# or
+bun run api
+```
+
+The server runs on `http://localhost:3000` and provides complete access to all SDK features via HTTP endpoints.
+
+### Quick API Examples
+
+```bash
+# Send a message
+curl -X POST http://localhost:3000/send \
+  -H "Content-Type: application/json" \
+  -d '{"to":"+1234567890","content":"Hello from API!"}'
+
+# Get unread messages
+curl http://localhost:3000/messages/unread
+
+# List chats
+curl http://localhost:3000/chats?type=group
+
+# Real-time message streaming (SSE)
+curl -N http://localhost:3000/watcher/stream
+```
+
+### Using from Python
+
+```python
+import requests
+
+BASE_URL = "http://localhost:3000"
+
+# Send a message
+response = requests.post(
+    f"{BASE_URL}/send",
+    json={"to": "+1234567890", "content": "Hello from Python!"}
+)
+
+# Get unread messages
+unread = requests.get(f"{BASE_URL}/messages/unread").json()
+print(f"{unread['total']} unread messages")
+```
+
+### Available Endpoints
+
+- **Messages**: `GET /messages`, `GET /messages/unread`
+- **Send**: `POST /send`, `POST /send/batch`, `POST /send/file`, `POST /send/files`
+- **Chats**: `GET /chats`
+- **Watcher**: `POST /watcher/start`, `POST /watcher/stop`, `GET /watcher/stream`
+
+**Full API Documentation**: See [API-README.md](./API-README.md) for complete endpoint documentation and examples.
+
+**Example Scripts**:
+- [TypeScript Client](./examples/api-client-example.ts) - `npm run api:example`
+- [Python Client](./examples/api-client-example.py) - `python examples/api-client-example.py`
+- [SSE Streaming](./examples/api-sse-example.ts) - `npm run api:sse`
+- [Auto-reply Bot](./examples/api-webhook-example.ts) - `npm run api:bot`
 
 ## Core APIs
 

@@ -50,7 +50,11 @@
         "prepublishOnly": "npm run lint && npm run type-check && npm run test && npm run build",
         "prepack": "npm run build",
         "check:package": "bash scripts/check-package.sh",
-        "check:publish": "bash scripts/publish-check.sh"
+        "check:publish": "bash scripts/publish-check.sh",
+        "api": "bun run api-server.ts",
+        "api:example": "bun run examples/api-client-example.ts",
+        "api:sse": "bun run examples/api-sse-example.ts",
+        "api:bot": "bun run examples/api-webhook-example.ts"
     },
     "devDependencies": {
         "@biomejs/biome": "^1.9.4",
@@ -69,5 +73,13 @@
     "os": [
         "darwin"
     ],
-    "sideEffects": false
+    "sideEffects": false,
+    "dependencies": {
+        "@types/body-parser": "^1.19.6",
+        "@types/cors": "^2.8.19",
+        "@types/express": "^5.0.5",
+        "body-parser": "^2.2.0",
+        "cors": "^2.8.5",
+        "express": "^5.1.0"
+    }
 }
